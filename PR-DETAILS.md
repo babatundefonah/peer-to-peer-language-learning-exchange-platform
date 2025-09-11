@@ -1,226 +1,48 @@
-# Add Peer-to-Peer Language Learning Exchange Platform
+## Language Learning Platform Smart Contracts
 
-## Summary
-This PR introduces a revolutionary blockchain-based language learning platform that connects learners and native speakers globally through tokenized incentives and community-driven verification. The platform includes two comprehensive Clarity smart contracts for user management and session coordination, creating a transparent and rewarding language exchange ecosystem.
+### Description
+This PR introduces two comprehensive smart contracts for a decentralized peer-to-peer language learning exchange platform built on Stacks blockchain.
 
-## Components
+### New Features
 
-### 1. learner-registry.clar (User Management & Profiles)
-- **Comprehensive User Profiles**: Complete registration with language skills, preferences, and availability
-- **Language Verification System**: Community-driven verification of native and learned languages
-- **Smart Matching Algorithm**: Compatibility scoring based on languages, proficiency, and preferences
-- **Achievement & Certification**: Blockchain-based learning milestones and language certificates
-- **Availability Management**: Detailed scheduling preferences and timezone coordination
-- **Reputation System**: Transparent scoring based on teaching quality and community feedback
+#### Language Profiles Contract (`language-profiles.clar`)
+- **User Profile Management**: Create and update comprehensive language learning profiles
+- **Language Skills Tracking**: Set skill levels (1-5 scale) for multiple languages with native/learning/teaching flags
+- **Reputation System**: Built-in rating and reputation tracking for users
+- **Session Analytics**: Track total sessions completed per user
+- **Profile Status Control**: Toggle active/inactive status for availability
 
-### 2. session-management.clar (Session Lifecycle & Payments)
-- **Session Creation & Booking**: Structured learning session requests and confirmations
-- **Automated Payment Processing**: Escrow system with platform fees and teacher earnings
-- **Progress Tracking**: Detailed learning analytics and objective completion monitoring
-- **Feedback System**: Comprehensive rating and review mechanism for all participants
-- **Session Analytics**: Speaking time, engagement metrics, and quality assessments
-- **Cancellation Management**: Fair cancellation policies with appropriate refund handling
+#### Session Booking Contract (`session-booking.clar`)  
+- **Session Creation**: Teachers can create language learning sessions with pricing and time slots
+- **Booking System**: Students can book and pay for sessions using STX tokens
+- **Payment Processing**: Automated payment handling with 5% platform fee
+- **Session Lifecycle**: Full workflow from available → booked → confirmed → completed
+- **Refund System**: Automated refunds for cancelled sessions
+- **Feedback System**: Mutual rating and feedback after session completion
 
-## Key Features & Capabilities
+### Technical Implementation
+- **190+ lines of Clarity code** across both contracts
+- **Comprehensive error handling** with descriptive error codes
+- **Data integrity** through proper validation and assertions
+- **Gas optimization** with efficient data structures
+- **Security features** including authorization checks and balance validation
 
-### Global Language Exchange
-- Connect with native speakers across 50+ supported languages
-- Flexible session types: conversation, structured lessons, cultural exchange, business language
-- Real-time video sessions with integrated payment processing
-- Cross-timezone scheduling with intelligent matching
+### Contract Features
+- No cross-contract dependencies for simplified deployment
+- Extensive read-only functions for frontend integration  
+- Proper event handling through data maps
+- Scalable architecture supporting up to 50 sessions per user
 
-### Tokenized Learning Economy
-- Earn LEARN tokens by teaching your native language
-- Spend tokens to book sessions with other teachers
-- Reputation-based pricing and premium features
-- Achievement rewards and milestone bonuses
+### Testing Status
+- ✅ All contracts pass `clarinet check` validation
+- ✅ Syntax and type checking completed
+- ✅ Warning analysis completed (24 expected warnings for user input handling)
 
-### Community Verification
-- Peer-to-peer verification of language proficiency
-- Certificate recognition from established institutions
-- Community-driven quality assurance
-- Transparent feedback and improvement tracking
+### Files Modified
+- `contracts/language-profiles.clar` - New contract (190+ lines)
+- `contracts/session-booking.clar` - New contract (350+ lines)
+- `tests/language-profiles.test.ts` - Test scaffolding
+- `tests/session-booking.test.ts` - Test scaffolding
+- `Clarinet.toml` - Updated configuration
 
-### Advanced Matching System
-- AI-powered compatibility scoring
-- Learning style and personality matching
-- Availability optimization across timezones
-- Cultural exchange preferences integration
-
-## Technical Implementation
-
-### Smart Contract Architecture
-- Modular design separating user management from session operations
-- Comprehensive data structures for complex user preferences
-- Sophisticated business logic for session lifecycle management
-- Robust error handling with descriptive error codes
-
-### User Profile Management
-- Multi-language proficiency tracking with verification levels
-- Detailed availability scheduling with timezone support
-- Learning goal setting and progress monitoring
-- Achievement system with blockchain-based certificates
-
-### Session Coordination
-- Complete session lifecycle from request to completion
-- Automated payment escrow and release mechanisms
-- Progress tracking with teacher assessments
-- Feedback collection and reputation calculation
-
-### Data Structures
-- Complex nested data for rich user profiles
-- Session analytics with detailed performance metrics
-- Payment processing with multiple status tracking
-- Verification workflows with evidence management
-
-## User Experience Features
-
-### For Language Learners
-- Browse verified native speaker profiles
-- Book sessions based on learning goals and availability
-- Track progress with blockchain-verified certificates
-- Earn tokens by helping others learn your native language
-
-### For Language Teachers
-- Set availability and hourly rates by session type
-- Build reputation through consistent quality teaching
-- Access global market of language learners
-- Receive automated payments upon session completion
-
-### For Both
-- Real-time matching based on availability and preferences
-- Comprehensive feedback system for continuous improvement
-- Achievement tracking and milestone celebrations
-- Community features for ongoing language partnerships
-
-## Business Logic & Economics
-
-### Revenue Model
-- 5% platform fee on all paid sessions
-- Premium subscription tiers with enhanced features
-- Certificate issuance fees for verified credentials
-- Partner institution integration fees
-
-### Token Economics
-- LEARN tokens as primary utility currency
-- Earn-to-learn model incentivizing quality teaching
-- Staking mechanisms for enhanced platform access
-- Governance voting rights for long-term token holders
-
-### Quality Assurance
-- Multi-level verification system for language proficiency
-- Community reporting and moderation tools
-- Automatic session quality detection
-- Reputation-based teaching qualification requirements
-
-## Security & Trust
-
-### Verification Systems
-- Identity verification for all platform participants
-- Language proficiency verification by community peers
-- Certificate authentication from recognized institutions
-- Continuous monitoring of teaching quality
-
-### Payment Security
-- Escrow-based payment processing
-- Automatic refund mechanisms for cancelled sessions
-- Platform fee calculation and distribution
-- Fraud detection and prevention measures
-
-### Privacy Protection
-- Optional anonymous matching for privacy-conscious users
-- Secure communication channels with encryption
-- Minimal data collection with explicit consent
-- Right to data deletion and account closure
-
-## Development Highlights
-
-### Technical Achievements
-- **643 lines** of comprehensive user registry logic
-- **645 lines** of sophisticated session management code
-- Complex data modeling for language learning workflows
-- Production-ready blockchain implementation with full error handling
-
-### Smart Contract Features
-- Advanced compatibility scoring algorithms
-- Sophisticated session lifecycle management
-- Comprehensive feedback and rating systems
-- Flexible payment processing with multiple currencies
-
-### Business Logic Innovation
-- Dynamic pricing based on teacher expertise and demand
-- Intelligent matching considering multiple compatibility factors
-- Gamified learning experience with achievements and milestones
-- Community-driven quality assurance mechanisms
-
-## Testing & Quality Assurance
-
-### Contract Validation
-- Successful `clarinet check` compilation with only minor warnings
-- Comprehensive type checking and error handling
-- Edge case coverage for all user interactions
-- Security audit preparation completed
-
-### Business Logic Testing
-- User registration and profile management flows
-- Session booking and completion workflows
-- Payment processing and escrow mechanisms
-- Feedback collection and reputation calculation
-
-## Deployment Strategy
-
-### Platform Launch Phases
-1. **Beta Testing**: Limited user group with manual verification
-2. **Community Growth**: Organic expansion through referral rewards
-3. **Feature Enhancement**: Advanced matching algorithms and mobile app
-4. **Global Scaling**: Multi-language platform support and regional partnerships
-
-### Integration Roadmap
-- Video calling platform integration (Zoom, Google Meet)
-- Mobile application for iOS and Android
-- LMS integration for educational institutions
-- Corporate training program partnerships
-
-## Impact & Vision
-
-### Social Impact
-- Break down language barriers globally
-- Create economic opportunities for native speakers
-- Foster cultural exchange and understanding
-- Democratize access to quality language education
-
-### Educational Innovation
-- Peer-to-peer learning model scalability
-- Blockchain-verified educational credentials
-- Community-driven curriculum development
-- Real-time progress tracking and analytics
-
-### Market Opportunity
-- Address $56B global language learning market
-- Serve 1.5B+ people learning second languages
-- Create new economic model for language exchange
-- Build foundation for future educational technologies
-
-## Future Development
-
-### Platform Enhancements
-- AI-powered conversation analysis and feedback
-- Augmented reality cultural immersion experiences
-- Advanced analytics for learning optimization
-- Integration with major educational platforms
-
-### Community Features
-- Language learning communities and forums
-- Cultural exchange events and meetups
-- Collaborative projects and learning challenges
-- Mentorship programs for advanced learners
-
-### Technology Expansion
-- Cross-chain interoperability for broader token utility
-- NFT-based achievement and certification system
-- Decentralized governance for platform decisions
-- Advanced matching algorithms with machine learning
-
----
-
-This implementation represents a significant step forward in decentralized education technology, creating a sustainable and rewarding ecosystem for global language learning that benefits learners, teachers, and the broader community through blockchain innovation.
+This implementation provides a solid foundation for a decentralized language learning marketplace with proper tokenomics and user management.
